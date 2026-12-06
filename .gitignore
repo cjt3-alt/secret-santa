@@ -1,0 +1,5 @@
+*.local.json
+pairs*.json
+participants*.json
+node_modules/
+.claude/settings.local.json
