@@ -1,5 +1,5 @@
 /**
- * Boxing Day Bender — Secret Santa backend.
+ * Boxing Day Bar Crawl — Secret Santa backend.
  *
  * Paste this whole file into Extensions > Apps Script on a blank Google Sheet,
  * run `setup` once, then Deploy > New deployment > Web app

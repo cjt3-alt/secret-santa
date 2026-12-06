@@ -66,6 +66,7 @@
   // Admin page reuses the API + snow and stops here.
   var isMain = !!document.getElementById('signup');
   startSnow();
+  hangLights();
   if (!isMain) return;
 
   if (MOCK) document.getElementById('demo-flag').hidden = false;
@@ -77,7 +78,7 @@
     var ms = party - new Date();
     if (ms <= 0) {
       ['d', 'h', 'm', 's'].forEach(function (k) { document.getElementById('cd-' + k).textContent = '00'; });
-      document.getElementById('cd-label').textContent = "It's Boxing Day. Pour one out.";
+      document.getElementById('cd-label').textContent = "It's Boxing Day. Crawl time.";
       return;
     }
     var s = Math.floor(ms / 1000);
@@ -155,11 +156,11 @@
 
   // Step 2: budget
   var tiers = [
-    [30, 'Gas-station gift card energy'],
-    [50, 'A respectable bottle of mid-shelf'],
-    [80, 'Top-shelf territory'],
-    [120, 'Somebody got a bonus'],
-    [150, 'Big baller. Respect.'],
+    [30, 'A 30-rack of Natty Light'],
+    [50, 'A case of the good stuff'],
+    [80, 'Craft beer money'],
+    [120, 'Buying the whole bar a round'],
+    [150, 'Open tab. Absolute legend.'],
   ];
   var range = document.getElementById('amount');
   function paint() {
@@ -191,6 +192,35 @@
       .catch(function () { err.textContent = "Couldn't reach the bar. Check your connection and try again."; })
       .finally(function () { busy(btn, false); });
   });
+
+  // ---------- string lights ----------
+  // Bulbs hang along the wire drawn in CSS: a curve repeating every 92px,
+  // y = 4 at the posts, dipping to 17 in the middle.
+  function hangLights() {
+    var ul = document.querySelector('.lights');
+    if (!ul) return;
+    var colors = ['#ff3b4e', '#ffd166', '#3fd17a', '#4aa8ff', '#ff9f43'];
+    function draw() {
+      ul.innerHTML = '';
+      var w = ul.clientWidth || window.innerWidth;
+      var i = 0;
+      for (var x = 23; x < w; x += 46, i++) {
+        var t = (x % 92) / 92;
+        var y = 4 * (1 - t) * (1 - t) + 60 * t * (1 - t) + 4 * t * t;
+        var slope = (52 * (1 - 2 * t)); // dy/dt
+        var li = document.createElement('li');
+        li.style.setProperty('--x', x + 'px');
+        li.style.setProperty('--y', (y + 2) + 'px');
+        li.style.setProperty('--r', (-slope / 6) + 'deg');
+        li.style.setProperty('--c', colors[i % colors.length]);
+        li.style.setProperty('--d', ((i * 0.37) % 2.4).toFixed(2) + 's');
+        ul.appendChild(li);
+      }
+    }
+    draw();
+    var t0;
+    window.addEventListener('resize', function () { clearTimeout(t0); t0 = setTimeout(draw, 150); });
+  }
 
   // ---------- snow ----------
   function startSnow() {

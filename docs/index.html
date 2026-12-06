@@ -3,36 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Boxing Day Bender · Secret Santa</title>
-  <meta name="description" content="Secret Santa sign-up. Gifts, grog and questionable decisions on December 26.">
-  <meta name="theme-color" content="#0c1f17">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M10 10h44L34 34v18h10v4H20v-4h10V34z' fill='%23d9a441'/><circle cx='40' cy='18' r='5' fill='%23b3263a'/></svg>">
+  <title>The Boxing Day Bar Crawl · Secret Santa</title>
+  <meta name="description" content="Secret Santa sign-up. Gifts, beers and bad decisions on December 26.">
+  <meta name="theme-color" content="#0b2a1a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='12' y='18' width='32' height='40' rx='4' fill='%23f2b632' stroke='%23fff' stroke-width='3'/><path d='M44 26h6a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-6' fill='none' stroke='%23fff' stroke-width='4'/><circle cx='18' cy='16' r='7' fill='%23fff'/><circle cx='28' cy='13' r='8' fill='%23fff'/><circle cx='38' cy='16' r='7' fill='%23fff'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Graduate&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Reusable beer mug -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="mug" viewBox="0 0 120 130">
+        <path d="M86 50h12a12 12 0 0 1 12 12v28a12 12 0 0 1-12 12H86" fill="none" stroke="#fbf7ef" stroke-width="8"/>
+        <rect x="14" y="36" width="74" height="88" rx="10" fill="#f2b632" stroke="#fbf7ef" stroke-width="5"/>
+        <rect x="26" y="52" width="7" height="60" rx="3.5" fill="#fff" opacity=".35"/>
+        <rect x="44" y="52" width="7" height="60" rx="3.5" fill="#fff" opacity=".2"/>
+        <circle cx="36" cy="92" r="3" fill="#fff" opacity=".5"/>
+        <circle cx="62" cy="76" r="2.5" fill="#fff" opacity=".5"/>
+        <circle cx="70" cy="100" r="2" fill="#fff" opacity=".5"/>
+        <circle cx="20" cy="36" r="13" fill="#fbf7ef"/>
+        <circle cx="40" cy="30" r="15" fill="#fbf7ef"/>
+        <circle cx="62" cy="31" r="14" fill="#fbf7ef"/>
+        <circle cx="82" cy="37" r="12" fill="#fbf7ef"/>
+        <rect x="10" y="34" width="82" height="12" rx="6" fill="#fbf7ef"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <canvas id="snow" aria-hidden="true"></canvas>
 
+  <ul class="lights" aria-hidden="true"></ul>
+
   <header class="topbar">
-    <span class="mono">Secret Santa · Vol. I</span>
-    <span class="mono"><span id="count-top">—</span> on the list</span>
+    <span class="label">Secret Santa · Vol. I</span>
+    <span class="label"><span id="count-top">—</span> on the list</span>
   </header>
 
   <main>
     <!-- HERO -->
     <section class="hero">
-      <svg class="glass" viewBox="0 0 120 140" aria-hidden="true">
-        <path d="M14 18h92L66 66v46h22v8H32v-8h22V66z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M28 30h64L60 60z" fill="var(--cranberry)" opacity=".85"/>
-        <line x1="78" y1="6" x2="56" y2="48" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="80" cy="22" r="9" fill="var(--cranberry)" stroke="currentColor" stroke-width="2.5"/>
-        <rect x="76.5" y="9" width="7" height="5" rx="1" fill="currentColor"/>
+      <svg class="hero-mug" viewBox="0 0 140 150" aria-hidden="true">
+        <use href="#mug" x="6" y="18" width="120" height="130"/>
+        <!-- santa hat on the foam -->
+        <path d="M30 40 C 40 12, 74 0, 104 8 C 96 16, 90 26, 92 40 Z" fill="#c8102e"/>
+        <path d="M104 8 C 112 14, 118 22, 118 30" fill="none" stroke="#c8102e" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="119" cy="34" r="8" fill="#fbf7ef"/>
+        <rect x="24" y="34" width="76" height="14" rx="7" fill="#fbf7ef"/>
+        <!-- holly -->
+        <path d="M18 112c-10-2-14 6-10 12 4-4 10-4 14-2-2-4-2-8-4-10z" fill="#1f7a3d"/>
+        <path d="M26 112c4-8 12-8 16-2-6 0-10 4-12 8-1-3-2-5-4-6z" fill="#1f7a3d"/>
+        <circle cx="22" cy="114" r="4" fill="#c8102e"/><circle cx="28" cy="117" r="3.5" fill="#c8102e"/>
       </svg>
-      <p class="eyebrow mono">Gifts · Grog · Questionable Decisions</p>
-      <h1>The Boxing Day<br><em>Bender</em></h1>
-      <p class="lede">The official Secret Santa of the boys. Get on the list, vote on the budget, and wait for your target to land in your inbox.</p>
+      <p class="eyebrow label">Gifts · Beers · Bad Decisions</p>
+      <h1><span class="h1-top">The Boxing Day</span><span class="h1-big">Bar Crawl</span></h1>
+      <p class="lede">The official Secret Santa of the boys. Sign up, vote on the budget, and wait for your target to hit your inbox. Gifts get swapped on the 26th, then we hit the bars.</p>
 
       <div class="countdown" aria-live="polite">
         <div class="tick"><span id="cd-d">00</span><small>days</small></div>
@@ -40,31 +67,33 @@
         <div class="tick"><span id="cd-m">00</span><small>min</small></div>
         <div class="tick"><span id="cd-s">00</span><small>sec</small></div>
       </div>
-      <p class="mono until" id="cd-label">until December 26th</p>
+      <p class="label until" id="cd-label">until the crawl · December 26th</p>
 
-      <a class="btn btn-gold" href="#join">Get on the list</a>
+      <a class="btn btn-red" href="#join">Get on the list</a>
     </section>
 
-    <!-- HOUSE RULES -->
+    <div class="knit" aria-hidden="true"></div>
+
+    <!-- CRAWL RULES -->
     <section class="menu" aria-labelledby="rules-h">
       <div class="menu-card">
-        <h2 id="rules-h"><span class="mono">— The House Rules —</span></h2>
+        <h2 id="rules-h">The Crawl Rules</h2>
         <ol class="menu-list">
           <li>
-            <div class="item"><span class="name">Sign the guest list</span><span class="dots"></span><span class="price mono">1 min</span></div>
+            <div class="item"><span class="num">1</span><span class="name">Sign the guest list</span><span class="dots"></span><span class="price label">1 min</span></div>
             <p>Name, email and a few gift hints so your Santa doesn't buy you socks.</p>
           </li>
           <li>
-            <div class="item"><span class="name">Vote on the budget</span><span class="dots"></span><span class="price mono">anonymous</span></div>
+            <div class="item"><span class="num">2</span><span class="name">Vote on the budget</span><span class="dots"></span><span class="price label">anonymous</span></div>
             <p>Slide to what you think is fair. Nobody sees your number, only the average.</p>
           </li>
           <li>
-            <div class="item"><span class="name">Get your target</span><span class="dots"></span><span class="price mono">by email</span></div>
+            <div class="item"><span class="num">3</span><span class="name">Get your target</span><span class="dots"></span><span class="price label">by email</span></div>
             <p>Once everyone's in, names get drawn. You'll get one email with who you're buying for.</p>
           </li>
           <li>
-            <div class="item"><span class="name">Keep your mouth shut</span><span class="dots"></span><span class="price mono">mandatory</span></div>
-            <p>Tell nobody. Bring your gift on the 26th. Drinks after.</p>
+            <div class="item"><span class="num">4</span><span class="name">Keep your mouth shut</span><span class="dots"></span><span class="price label">mandatory</span></div>
+            <p>Tell nobody. Bring your gift on the 26th. Then the crawl begins.</p>
           </li>
         </ol>
       </div>
@@ -73,7 +102,7 @@
     <!-- SIGN-UP FLOW -->
     <section id="join" class="join" aria-live="polite">
       <div class="ticket">
-        <div class="steps mono" aria-hidden="true">
+        <div class="steps label" aria-hidden="true">
           <span class="step" data-step="1">01 Sign up</span>
           <span class="step" data-step="2">02 Budget</span>
           <span class="step" data-step="3">03 Done</span>
@@ -92,10 +121,10 @@
           </label>
           <label>
             <span>Gift hints <em>(optional, your Santa sees these)</em></span>
-            <textarea name="wishlist" rows="3" maxlength="500" placeholder="Bourbon over gin. Size L. Currently into golf. Absolutely no candles."></textarea>
+            <textarea name="wishlist" rows="3" maxlength="500" placeholder="IPAs over lagers. Size L. Currently into golf. Absolutely no candles."></textarea>
           </label>
           <p class="error" role="alert"></p>
-          <button class="btn btn-gold" type="submit">Pour me in</button>
+          <button class="btn btn-red" type="submit">Crack one open</button>
         </form>
 
         <!-- Step 2 -->
@@ -105,40 +134,40 @@
           <div class="amount">
             <span class="currency">$</span><output id="amount-out" for="amount">50</output>
           </div>
-          <p class="tier" id="tier">A respectable bottle of mid-shelf</p>
+          <p class="tier" id="tier">A case of the good stuff</p>
           <input id="amount" name="amount" type="range" min="20" max="150" step="10" value="50" aria-label="Budget in dollars">
-          <div class="range-ends mono"><span>$20</span><span>$150</span></div>
+          <div class="range-ends label"><span>$20</span><span>$150</span></div>
           <p class="error" role="alert"></p>
-          <button class="btn btn-gold" type="submit">Cast my vote</button>
+          <button class="btn btn-red" type="submit">Lock it in</button>
         </form>
 
         <!-- Step 3 -->
         <div class="panel done" data-panel="3" hidden>
-          <svg class="cheers" viewBox="0 0 80 80" aria-hidden="true">
-            <path d="M16 20h48l-5 46a6 6 0 0 1-6 5H27a6 6 0 0 1-6-5z" fill="none" stroke="var(--gold-2)" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M19.5 40h41l-3 26a4 4 0 0 1-4 3.5H26.5a4 4 0 0 1-4-3.5z" fill="var(--gold)" opacity=".75"/>
-            <rect x="28" y="30" width="14" height="14" rx="2" fill="var(--cream)" opacity=".55" transform="rotate(-12 35 37)"/>
-            <rect x="40" y="36" width="12" height="12" rx="2" fill="var(--cream)" opacity=".45" transform="rotate(14 46 42)"/>
+          <svg class="cheers" viewBox="0 0 200 130" aria-hidden="true">
+            <g class="mug-l"><use href="#mug" x="14" y="14" width="96" height="104" transform="rotate(14 62 118)"/></g>
+            <g transform="translate(200 0) scale(-1 1)"><g class="mug-l"><use href="#mug" x="14" y="14" width="96" height="104" transform="rotate(14 62 118)"/></g></g>
           </svg>
           <h2>You're on the list, <span id="done-name">legend</span>.</h2>
-          <p>Your target lands in your inbox after the draw. Check spam if it's slow to show up.</p>
-          <p class="mono small">Tell nobody. Don't be the guy who forgets.</p>
+          <p>Your target lands in your inbox after the draw. Check spam if it's slow to show up. See you at the first bar on the 26th.</p>
+          <p class="label small">Tell nobody. Don't be the guy who forgets.</p>
         </div>
       </div>
     </section>
 
+    <div class="knit" aria-hidden="true"></div>
+
     <!-- WHO'S IN -->
     <section class="roster" aria-labelledby="roster-h">
-      <h2 id="roster-h">Who's in</h2>
-      <p class="mono sub"><span id="count">0</span> signed up so far</p>
+      <h2 id="roster-h">Who's In</h2>
+      <p class="label sub"><span id="count">0</span> signed up so far</p>
       <ul id="names" class="chips"></ul>
-      <p id="roster-empty" class="sub" hidden>Nobody yet. Be the first one at the bar.</p>
+      <p id="roster-empty" class="sub" hidden>Nobody yet. First round's on whoever signs up first.</p>
     </section>
   </main>
 
   <footer>
-    <p class="mono">Drink responsibly · Gift irresponsibly</p>
-    <p class="demo mono" id="demo-flag" hidden>Demo mode: sign-ups are only saved in this browser.</p>
+    <p class="label">Drink responsibly · Gift irresponsibly</p>
+    <p class="demo label" id="demo-flag" hidden>Demo mode: sign-ups are only saved in this browser.</p>
   </footer>
 
   <script src="config.js"></script>

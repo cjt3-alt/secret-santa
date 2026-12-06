@@ -1,4 +1,4 @@
-# The Boxing Day Bender — Secret Santa
+# The Boxing Day Bar Crawl — Secret Santa
 
 A Secret Santa sign-up site with an anonymous budget vote and a "who's in" list.
 
